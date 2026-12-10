@@ -1,6 +1,6 @@
 # location - Location daemon
 type location, domain;
-type location_exec, exec_type, vendor_file_type, file_type;
+type location_exec, exec_type, vendor_file_type, file_type, system_file_type;
 
 init_daemon_domain(location)
 net_domain(location)
@@ -84,7 +84,7 @@ allow location self:socket ioctl;
 # ioctlcmd=c304
 allowxperm location self:socket ioctl msm_sock_ipc_ioctls;
 allow location self:udp_socket ioctl;
-allow location wifi_prop:file r_file_perms;
+get_prop(location, wifi_prop)
 # Replace this with macro
 allowxperm location self:udp_socket ioctl priv_sock_ioctls;
 

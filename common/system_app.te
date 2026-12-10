@@ -59,7 +59,7 @@ userdebug_or_eng(`
   allow system_app ssr_ramdump_data_file:file r_file_perms;
 
   # allow system app to read crash_prop
-  allow system_app crash_prop:file r_file_perms;
+  get_prop(system_app, crash_prop)
 ')
 
 allow system_app cnd_data_file:dir w_dir_perms;

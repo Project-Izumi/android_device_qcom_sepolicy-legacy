@@ -46,8 +46,8 @@ allow hal_iop_default iop_data_file:dir rw_dir_perms;
 allow hal_iop_default iop_data_file:file create_file_perms;
 
 #Allow access for /data/data
-allow hal_iop_default app_data_file:dir r_dir_perms;
-allow hal_iop_default app_data_file:file r_file_perms ;
+
+
 
 #Allow access for /data/app
 allow hal_iop_default apk_data_file:dir r_dir_perms;
@@ -61,7 +61,4 @@ allow hal_iop_default dalvikcache_data_file:file r_file_perms ;
 allow hal_iop_default system_data_file:dir r_dir_perms;
 allow hal_iop_default system_data_file:file r_file_perms ;
 
-allow hal_iop_default self:capability {
-      dac_override  # for database operations
-      dac_read_search # For database operations
-};
+# File ownership supplies database access; no DAC bypass.

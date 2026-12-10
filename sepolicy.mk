@@ -4,12 +4,9 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
     device/qcom/sepolicy-legacy/ssg \
     device/qcom/sepolicy-legacy/$(TARGET_BOARD_PLATFORM)
 
-ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
-BOARD_VENDOR_SEPOLICY_DIRS += \
-    device/qcom/sepolicy-legacy/test
+# Izumi does not ship Qualcomm factory test scripts or permissive test domains.
+# Neverallow validation remains enabled for every build variant.
 
-SELINUX_IGNORE_NEVERALLOWS := true
-endif
 
 BOARD_PLAT_PUBLIC_SEPOLICY_DIR += \
     device/qcom/sepolicy-legacy/public
